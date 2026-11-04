@@ -297,8 +297,7 @@ Test.@testset "nusht_analyze!: quadrature and fit" begin
         end
         p = NUFSHT.make_plan(FE, θg, φg, lmax; ntrans = B, tol = 1e-13, nthreads = 1)
         C = NUFSHT.allocate_coefficients(p)
-        res = NUFSHT.nusht_analyze!(C, f, p; weights = wg)
-        Test.@test res.iterations == 0 && res.converged
+        Test.@test NUFSHT.nusht_analyze!(C, f, p; weights = wg) === C
         Test.@test relerr(C, Ct) < 1e-11
         Test.@test all(b -> all(iszero, view(C, :, :, b)[.!valid]), 1:B)
         NUFSHT.close!(p)

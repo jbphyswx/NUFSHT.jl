@@ -310,7 +310,7 @@ _analyze!(C, f, ::Nothing, p::DistributedNUSHTplan{FE,CE,_Spin}; kwargs...) wher
 function _analyze!(C, f, w::AbstractVector, p::DistributedNUSHTplan{FE,CE}; ws = nothing, maxiter = nothing,
                    rtol = nothing, conlim = nothing) where {FE,CE}
     _adjoint_blocks!(C, f, w, p)
-    return (; C, iterations = 0, residual = zero(real(CE)), converged = true)
+    return C
 end
 
 function NUFSHT.nusht_filter!(f_out, f_in, filter, p::DistributedNUSHTplan{FE,CE,_Scalar}; ws::Nothing = nothing,

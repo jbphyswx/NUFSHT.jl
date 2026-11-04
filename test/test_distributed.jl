@@ -96,8 +96,7 @@ Test.@testset "Distributed extension: farm over worker processes" begin
         NUFSHT.nusht_type1!(Ad, g, dp)
         Test.@test isapprox(Ad, As; rtol = 1e-12)
         wq = (4π / M) .* (0.5 .+ rand(M))
-        rq = NUFSHT.nusht_analyze!(Ad, g, dp; weights = wq)
-        Test.@test rq.iterations == 0 && rq.converged
+        NUFSHT.nusht_analyze!(Ad, g, dp; weights = wq)
         Test.@test relerr(Ad[:, :, 1], quadrature_ref(g, wq, lmax, θ, φ)) < 1e-9
         # The weighted fit, each worker weighing its block, against the weighted fit on the calling process.
         Cws = NUFSHT.allocate_coefficients(serial); Cwd = NUFSHT.allocate_coefficients(dp)

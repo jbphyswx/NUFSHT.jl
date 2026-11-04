@@ -620,14 +620,15 @@ _finish_solution!(C, s::_PointShare) = _finish_solution!(C, s.plan)
 # ─────────────────────────────────────────────────────────────────────────────
 
 """
-    nusht_analyze!(C, f, plan; weights = nothing, ws, maxiter, rtol, conlim) -> (; C, iterations, residual, converged)
+    nusht_analyze!(C, f, plan; weights) -> C
+    nusht_analyze!(C, f, plan; ws, maxiter, rtol, conlim) -> (; C, iterations, residual, converged)
 
 The coefficients of the field `f` sampled at the points of a scalar or spin plan, written into `C`. With
 `weights`, one per point in the plan's array type, the quadrature `Cₖ = Σⱼ wⱼ fⱼ conj(Yₖ(xⱼ))`: one
-adjoint transform, `iterations = 0`, `residual = 0`, `converged = true`, and the expansion of a
-degree-`lmax` field when the rule integrates the product of two degree-`lmax` harmonics exactly. Without,
-the least-squares fit [`nusht_solve!`](@ref) (spin: [`nusht_solve_spin!`](@ref)), which takes the
-remaining keywords; the quadrature does not use them.
+adjoint transform, returning `C`, and the expansion of a degree-`lmax` field when the rule integrates the
+product of two degree-`lmax` harmonics exactly. Without, the least-squares fit [`nusht_solve!`](@ref)
+(spin: [`nusht_solve_spin!`](@ref)), which takes the remaining keywords and returns its outcome; the
+quadrature does not use them.
 
 A point of zero weight contributes nothing to the quadrature, whatever `f` holds there (a NaN on masked
 land). A scalar plan's slots above degree `lmax` are zero, and a real-field spin plan returns the
@@ -638,7 +639,8 @@ nusht_analyze!(C, f, plan::AbstractNUSHTplan; weights = nothing, kwargs...) =
     _analyze!(C, f, plan, weights; kwargs...)
 
 """
-    nusht_analyze!(C, f_local, plan, execution; weights = nothing, …) -> (; C, iterations, residual, converged)
+    nusht_analyze!(C, f_local, plan, execution; weights) -> C
+    nusht_analyze!(C, f_local, plan, execution; ws, …) -> (; C, iterations, residual, converged)
 
 The analysis over the points of every process `execution` names, `plan`, `f_local` and `weights` being
 this process's: under `MPIBackend(; comm)` (with MPI loaded) the quadrature summed over the ranks of
@@ -658,17 +660,14 @@ _analyze!(C, f, plan::AbstractScalarNUSHTplan, ::Nothing, execution; kwargs...) 
 function _analyze!(C, f, plan::AbstractNUSHTplan, w::AbstractArray; ws = nothing, maxiter = nothing,
                    rtol = nothing, conlim = nothing)
     _quadrature!(C, f, w, plan)
-    return _quadrature_result(C, plan)
+    return C
 end
 
 function _analyze!(C, f, plan::AbstractNUSHTplan, w::AbstractArray, execution; ws = nothing,
                    maxiter = nothing, rtol = nothing, conlim = nothing)
     _point_share_quadrature!(C, f, w, plan, execution)
-    return _quadrature_result(C, plan)
+    return C
 end
-
-_quadrature_result(C, plan) =
-    (; C, iterations = 0, residual = zero(real(eltype(_fbuf(plan)))), converged = true)
 
 # The quadrature over the points of every process `execution` names; NUFSHTMPIExt adds `MPIBackend`.
 _point_share_quadrature!(C, f, w, plan::AbstractNUSHTplan, ::_OneProcess) = _quadrature!(C, f, w, plan)

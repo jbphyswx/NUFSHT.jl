@@ -192,8 +192,7 @@ Test.@testset "KernelAbstractions extension: device analysis and spin-0 conversi
     f = synth_ref(C, lmax, θ, φ)
     p = NUFSHT.make_plan(Float64, θaxis, φaxis, lmax, NUFSHT.TensorProduct(); execution = gpu)
     Cd = NUFSHT.allocate_coefficients(p)
-    res = no_scalar(() -> NUFSHT.nusht_analyze!(Cd, J(f), p; weights = J(w)))
-    Test.@test res.iterations == 0 && res.converged
+    no_scalar(() -> NUFSHT.nusht_analyze!(Cd, J(f), p; weights = J(w)))
     Test.@test relerr(Array(Cd)[:, :, 1], C) < 1e-11
     # A zero weight drops its point whatever the field holds there.
     wm = copy(w); wm[1:5:M] .= 0

@@ -246,10 +246,11 @@ per-point phase undoes the centered row labelling, and the field is the real par
   points `A†A ≠ I`.
 
 - **`nusht_analyze!`** gives the coefficients of a sampled field, for scalar and spin plans. With
-  per-point quadrature `weights` it is `Σⱼ wⱼ fⱼ conj(Y_lm(xⱼ))`, one weighted adjoint transform, which is
-  the expansion of a degree-`lmax` field when the rule integrates the product of two degree-`lmax`
-  harmonics exactly (Gauss–Legendre colatitudes times `2lmax + 1` equispaced longitudes, for one).
-  Without weights it is the least-squares fit of `nusht_solve!`.
+  per-point quadrature `weights` it is `Σⱼ wⱼ fⱼ conj(Y_lm(xⱼ))`, one weighted adjoint transform returning
+  the coefficients, which is the expansion of a degree-`lmax` field when the rule integrates the product
+  of two degree-`lmax` harmonics exactly (Gauss–Legendre colatitudes times `2lmax + 1` equispaced
+  longitudes, for one). Without weights it is the least-squares fit of `nusht_solve!`, returning that
+  fit's `(; C, iterations, residual, converged)`.
 
 - **`nusht_solve!`** inverts, by LSMR on the Golub–Kahan bidiagonalization of `A`.
 
@@ -390,7 +391,7 @@ nusht_filter_renorm!(f_out, mask, filt, plan)   # divide by filtered mask
 | `allocate_coefficients(plan)` | A zeroed coefficient array of `coefficient_size(plan)`, on the plan's device |
 | `nusht_type2!(f, C, plan)` | Synthesis: SH coefficients → scattered field values |
 | `nusht_type1!(C, f, plan)` | Adjoint `A†` (the transpose, not an inverse) |
-| `nusht_analyze!(C, f, plan; weights, ws, maxiter, rtol)` | Coefficients of a sampled field: the quadrature with `weights`, the fit without |
+| `nusht_analyze!(C, f, plan; weights, ws, maxiter, rtol)` | Coefficients of a sampled field: the quadrature with `weights`, returning `C`; the fit without, returning its outcome |
 | `nusht_solve!(C, f, plan; ws, weights, maxiter, rtol, conlim)` | Exact LSMR inversion at any scattered points |
 | `scalar_to_spin0!(sf, C)`, `spin0_to_scalar!(C, sf)` | Scalar-plan coefficients to spin-0-plan coefficients and back |
 | `nusht_filter!(f_out, f_in, filter, plan; ws)` | Spectral filter: solve → multiply → type2 |

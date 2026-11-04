@@ -241,7 +241,7 @@ function _analyze!(C, f, w::AbstractArray, p::MPINUSHTplan; ws = nothing, maxite
     _check_length(w, p)
     NUFSHT._quadrature!(_own_coeffs(C, p), _own(_checked(f, p), p), p.columns ? w : view(w, p.own), p.plan)
     _combine!(C, p)
-    return NUFSHT._quadrature_result(C, p.plan)
+    return C
 end
 
 end # module NUFSHTMPIExt
