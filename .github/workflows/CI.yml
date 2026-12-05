@@ -16,8 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 1.11 is the floor: [workspace] and [sources] need it.
-        version: ['1.11', '1.12']
+        version: ['1.11', '1.12', '1']
         threads: ['1', '4']
         include:
           - version: 'nightly'
