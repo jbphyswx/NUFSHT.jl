@@ -26,11 +26,10 @@ NonuniformFFTs = "cd96f58b-6017-4a02-bb9e-f4d81626177f"
 OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"
 
 [sources]
-ComputationalBackends = {url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
+ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
 NUFSHT = {url = "https://github.com/jbphyswx/NUFSHT.jl.git"}
 
 [extensions]
-PartialFSHTcuFINUFFTExt = ["CUDA", "FINUFFT"]
 PartialFSHTDistributedExt = "Distributed"
 PartialFSHTFINUFFTExt = "FINUFFT"
 PartialFSHTKernelAbstractionsExt = ["KernelAbstractions", "GPUArraysCore"]
@@ -38,17 +37,7 @@ PartialFSHTMPIExt = "MPI"
 PartialFSHTNUFSHTExt = "NUFSHT"
 PartialFSHTNonuniformFFTsExt = "NonuniformFFTs"
 PartialFSHTOhMyThreadsExt = "OhMyThreads"
-
-[extras]
-CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
-Distributed = "8ba89e20-285c-5b6f-9357-94700520ee1b"
-FINUFFT = "d8beea63-0952-562e-9c6a-8e8ef7364055"
-GPUArraysCore = "46192b85-c4d5-4398-a991-12ede77f4527"
-KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
-MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
-NUFSHT = "e99b67a3-9706-455a-90e2-85b195a33206"
-NonuniformFFTs = "cd96f58b-6017-4a02-bb9e-f4d81626177f"
-OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"
+PartialFSHTcuFINUFFTExt = ["CUDA", "FINUFFT"]
 
 [compat]
 AbstractFFTs = "1"
@@ -67,3 +56,14 @@ NonuniformFFTs = "0.9.6"
 OhMyThreads = "0.7, 0.8"
 SpecialFunctions = "2.8.0"
 julia = "1.11"
+
+[extras]
+CUDA = "052768ef-5323-5732-b1bb-66c8b64840ba"
+Distributed = "8ba89e20-285c-5b6f-9357-94700520ee1b"
+FINUFFT = "d8beea63-0952-562e-9c6a-8e8ef7364055"
+GPUArraysCore = "46192b85-c4d5-4398-a991-12ede77f4527"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
+NUFSHT = "e99b67a3-9706-455a-90e2-85b195a33206"
+NonuniformFFTs = "cd96f58b-6017-4a02-bb9e-f4d81626177f"
+OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"

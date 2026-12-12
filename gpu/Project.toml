@@ -12,11 +12,11 @@ Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 SpectralBackends = "289ded02-b044-41b2-8b2d-71f2a47755d1"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
+[sources]
+ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
+FlowTransformBindings = {rev = "main", url = "https://github.com/jbphyswx/FlowTransformBindings.jl.git"}
+NUFSHT = {path = ".."}
+SpectralBackends = {rev = "main", url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}
+
 [compat]
 julia = "1.11"
-
-[sources]
-ComputationalBackends = {url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
-FlowTransformBindings = {url = "https://github.com/jbphyswx/FlowTransformBindings.jl.git"}
-NUFSHT = {path = ".."}
-SpectralBackends = {url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}

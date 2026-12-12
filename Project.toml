@@ -24,9 +24,9 @@ MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
 OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"
 
 [sources]
-ComputationalBackends = {url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
-FlowTransformBindings = {url = "https://github.com/jbphyswx/FlowTransformBindings.jl.git"}
-SpectralBackends = {url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}
+ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
+FlowTransformBindings = {rev = "main", url = "https://github.com/jbphyswx/FlowTransformBindings.jl.git"}
+SpectralBackends = {rev = "main", url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}
 
 [extensions]
 NUFSHTCairoMakieExt = "CairoMakie"

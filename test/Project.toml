@@ -6,8 +6,6 @@ Distributed = "8ba89e20-285c-5b6f-9357-94700520ee1b"
 FINUFFT = "d8beea63-0952-562e-9c6a-8e8ef7364055"
 FastSphericalHarmonics = "d335c211-7587-445e-a753-f0b1fb7e445f"
 FlowTransformBindings = "73c6b5d6-1010-4337-8b9e-d550f02c124c"
-NonuniformFFTs = "cd96f58b-6017-4a02-bb9e-f4d81626177f"
-SpectralBackends = "289ded02-b044-41b2-8b2d-71f2a47755d1"
 GPUArraysCore = "46192b85-c4d5-4398-a991-12ede77f4527"
 JET = "c3a54625-cd67-489e-a8e7-0a5a0ff4e31b"
 JLArrays = "27aeb0d3-9eb9-45fb-866b-73c2ecf80fcb"
@@ -15,16 +13,17 @@ KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
 LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
 MPI = "da04e1cc-30fd-572f-bb4f-1f8673147195"
 NUFSHT = "e99b67a3-9706-455a-90e2-85b195a33206"
+NonuniformFFTs = "cd96f58b-6017-4a02-bb9e-f4d81626177f"
 OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+SpectralBackends = "289ded02-b044-41b2-8b2d-71f2a47755d1"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[sources]
+ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
+FlowTransformBindings = {rev = "main", url = "https://github.com/jbphyswx/FlowTransformBindings.jl.git"}
+NUFSHT = {path = ".."}
+SpectralBackends = {rev = "main", url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}
 
 [compat]
 julia = "1.11"
-
-[sources]
-ComputationalBackends = { url = "https://github.com/jbphyswx/ComputationalBackends.jl.git" }
-SpectralBackends = { url = "https://github.com/jbphyswx/SpectralBackends.jl.git" }
-FlowTransformBindings = { url = "https://github.com/jbphyswx/FlowTransformBindings.jl.git" }
-NUFSHT = { path = ".." }
-
