@@ -23,6 +23,9 @@ struct RingNUSHTplan{T<:AbstractFloat, FE<:Number, P<:AbstractSpinNUSHTplan{T}, 
     spin::P
     sf::CT3
     C::Base.RefValue{Union{Nothing,AT3}}
+    # Only the form with its parameters given: an empty `C` names no `AT3`.
+    RingNUSHTplan{T,FE,P,CT3,AT3,FT}(lmax, B, tol, spin, sf, C) where {T,FE,P,CT3,AT3,FT} =
+        new{T,FE,P,CT3,AT3,FT}(lmax, B, tol, spin, sf, C)
 end
 
 # The ring plan over the nodes as given, under `make_plan`'s keywords.

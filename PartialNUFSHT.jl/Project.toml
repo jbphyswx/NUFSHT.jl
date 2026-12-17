@@ -27,7 +27,6 @@ OhMyThreads = "67456a42-1dca-4109-a031-0a68de7e3ad5"
 
 [sources]
 ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
-NUFSHT = {url = "https://github.com/jbphyswx/NUFSHT.jl.git"}
 
 [extensions]
 PartialFSHTDistributedExt = "Distributed"

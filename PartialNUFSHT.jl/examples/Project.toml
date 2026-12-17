@@ -11,7 +11,7 @@ SpectralBackends = "289ded02-b044-41b2-8b2d-71f2a47755d1"
 
 [sources]
 ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
-NUFSHT = {rev = "main", url = "https://github.com/jbphyswx/NUFSHT.jl.git"}
+NUFSHT = {path = "../.."}
 PartialFSHT = {path = ".."}
 SpectralBackends = {rev = "main", url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}
 

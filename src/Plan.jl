@@ -127,6 +127,8 @@ end
 struct _WidthSlot{E}
     k::Int
     pair::Base.RefValue{Union{Nothing,E}}
+    # Only the form with `E` given: an empty slot's `Ref` names no `E`.
+    _WidthSlot{E}(k, pair) where {E} = new{E}(k, pair)
 end
 
 # One empty, concretely typed slot per width, the handle type read off `FTB.plan_type`.
@@ -445,6 +447,9 @@ struct NUSHTplan{T<:AbstractFloat, FE<:Number, AT3<:AbstractArray{FE,3},
     size_pool::SZP                # narrower plan sets, filled on demand; see _nufft_size_pool
     pool_recipe::RCP              # what building one needs that the plan cannot supply
     valid::Base.RefValue{Union{Nothing,IV}}   # the fit's packed slots, built by the first solve; see _valid_indices
+    # Only the form with its parameters given: an empty `C` or `valid` names no `AT3` or `IV`.
+    NUSHTplan{T,FE,AT3,AT2,CT3,ND,SP,SPADJ,SPL,SZP,RCP,FT,IV}(fields...) where {T,FE,AT3,AT2,CT3,ND,SP,SPADJ,SPL,SZP,RCP,FT,IV} =
+        new{T,FE,AT3,AT2,CT3,ND,SP,SPADJ,SPL,SZP,RCP,FT,IV}(fields...)
 end
 
 """

@@ -19,7 +19,7 @@ Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [sources]
 ComputationalBackends = {rev = "main", url = "https://github.com/jbphyswx/ComputationalBackends.jl.git"}
-NUFSHT = {rev = "main", url = "https://github.com/jbphyswx/NUFSHT.jl.git"}
+NUFSHT = {path = "../.."}
 PartialFSHT = {path = ".."}
 SpectralBackends = {rev = "main", url = "https://github.com/jbphyswx/SpectralBackends.jl.git"}
 
